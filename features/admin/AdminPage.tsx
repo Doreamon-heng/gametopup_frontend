@@ -475,17 +475,35 @@ export default function AdminPage() {
 
   const deleteGame = async (game: GameRecord) => {
 
-    if (!window.confirm(`Delete ${game.name} and its packages? Games with order history cannot be deleted.`)) return;
+    if (!window.confirm(`Delete ${game.name} and its packages? If it has order history, it will be kept and set inactive instead.`)) return;
 
     setBusy(true);
     setError('');
+    setNotice('');
 
     try {
       await adminRequest(token, `/games/${game.id}`, { method: 'DELETE' });
       setNotice(`${game.name} was deleted.`);
       await loadDashboard();
     } catch (requestError) {
-      setError(getErrorMessage(requestError));
+      const hasOrderHistory = requestError instanceof Error
+        && requestError.message.includes('This game has order history and cannot be deleted.');
+
+      if (!hasOrderHistory) {
+        setError(getErrorMessage(requestError));
+        return;
+      }
+
+      try {
+        await adminRequest(token, `/games/${game.id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ is_active: false }),
+        });
+        setNotice(`${game.name} has order history, so it was set inactive to preserve past orders.`);
+        await loadDashboard();
+      } catch (deactivationError) {
+        setError(getErrorMessage(deactivationError));
+      }
     } finally {
       setBusy(false);
     }
