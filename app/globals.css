@@ -707,12 +707,6 @@ body {
 .store-package-check { position: absolute; right: 11px; bottom: 12px; display: grid; width: 19px; height: 19px; place-items: center; border: 1px solid var(--v2-line); border-radius: 50%; color: #12180c; }
 .store-package-card.is-selected .store-package-check { border-color: var(--v2-accent); background: var(--v2-accent); }
 .store-empty-compact { min-height: 180px; }
-.store-currency-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--v2-line); color: #a4b0c0; font-size: 11px; font-weight: 700; }
-.store-currency-row > span { display: inline-flex; align-items: center; gap: 8px; }
-.store-currency-switch { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--v2-line); border-radius: 9px; background: #0b1018; }
-.store-currency-switch button { min-width: 46px; padding: 7px 9px; border: 0; border-radius: 6px; background: transparent; color: #8c9aab; font-size: 9px; font-weight: 850; cursor: pointer; }
-.store-currency-switch button[aria-pressed="true"] { background: #252f3d; color: #f3f6fa; }
-
 .store-order-panel { position: sticky; top: 96px; padding: 22px; }
 .store-order-heading { display: flex; align-items: center; justify-content: space-between; }
 .store-order-lock { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid rgb(163 230 53 / 18%); border-radius: 9px; background: rgb(163 230 53 / 7%); color: var(--v2-accent); }
@@ -904,8 +898,6 @@ body {
 .store-package-card > strong { font-size:13px; }
 .store-package-price { font-size:16px; }
 .store-package-badge { font-size:9px; }
-.store-currency-row { font-size:13px; }
-.store-currency-switch button { font-size:11px; }
 .store-order-panel h2 { font-size:23px; }
 .store-order-intro { font-size:13px; }
 .store-selected-game strong,.store-order-total > div:first-child strong { font-size:12px; }
@@ -965,8 +957,6 @@ body {
 .store-package-card > strong { font-size:15px; }
 .store-package-price { font-size:18px; }
 .store-package-badge { font-size:11px; }
-.store-currency-row { font-size:15px; }
-.store-currency-switch button { font-size:13px; }
 .store-order-panel h2 { font-size:26px; }
 .store-order-intro { font-size:15px; }
 .store-selected-game strong,.store-order-total > div:first-child strong { font-size:14px; }

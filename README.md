@@ -24,6 +24,13 @@ The frontend uses `https://game-topup-4.onrender.com/api` by default. To use ano
 
 The operations dashboard is available at `/admin`. Create an administrator from the backend with `php artisan admin:create`; no default admin credentials are seeded. Keep payment and supplier credentials in the Laravel dashboard/backend environment only.
 
+## Code layout
+
+- `app/` contains Next.js routes, the root layout, global styles, and the admin API proxy.
+- `features/` contains route-level UI and behavior grouped by storefront, checkout, and admin, with page sections split into feature components.
+- `lib/api/` contains shared storefront API transport, endpoint modules, types, image URL handling, and error formatting.
+- `features/admin/` contains admin-only API logic, data types, formatters, and reusable dashboard components.
+
 ## Available scripts
 
 ```powershell
