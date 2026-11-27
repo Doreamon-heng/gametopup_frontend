@@ -60,7 +60,12 @@ import {
   isRecord,
 } from './api';
 import { formatCurrency, getStatusClass } from './formatters';
-import { packageNameWithType, PACKAGE_TYPES } from './packageName';
+import {
+  getDefaultPackageType,
+  packageNameForGame,
+  packageNameWithType,
+  PACKAGE_TYPES,
+} from '@/lib/gamePackages';
 import AdminSignIn from './components/AdminSignIn';
 import OrderTable from './components/OrderTable';
 import SecretField from './components/SecretField';
@@ -414,7 +419,8 @@ export default function AdminPage() {
       const formData = new FormData(form);
       formData.set('package_name', packageNameWithType(
         String(formData.get('package_name') ?? ''),
-        String(formData.get('package_type') ?? 'diamonds'),
+        String(formData.get('package_type') ?? 'game_default'),
+        String(formData.get('name') ?? ''),
       ));
       formData.delete('package_type');
 
@@ -539,7 +545,8 @@ export default function AdminPage() {
     const formData = new FormData(form);
     formData.set('name', packageNameWithType(
       String(formData.get('name') ?? ''),
-      String(formData.get('package_type') ?? 'diamonds'),
+      String(formData.get('package_type') ?? 'game_default'),
+      game.name,
     ));
     formData.delete('package_type');
 
@@ -1006,7 +1013,7 @@ export default function AdminPage() {
 
                   <label className="admin-field-label">Package name<input name="package_name" required maxLength={120} className="admin-input" placeholder="e.g. 86 Diamonds" /></label>
 
-                  <label className="admin-field-label">Package type<select name="package_type" required defaultValue="diamonds" className="admin-input">{Object.entries(PACKAGE_TYPES).map(([value, type]) => <option key={value} value={value}>{type.label}</option>)}</select></label>
+                  <label className="admin-field-label">Package type<select name="package_type" required defaultValue="game_default" className="admin-input"><option value="game_default">Match game currency automatically</option>{Object.entries(PACKAGE_TYPES).map(([value, type]) => <option key={value} value={value}>{type.label}</option>)}</select></label>
 
                   <label className="admin-field-label">Price USD<input name="price_usd" required type="number" min="0.01" max="999999" step="0.01" className="admin-input" /></label>
 
@@ -1138,7 +1145,7 @@ export default function AdminPage() {
 
                           <label className="admin-field-label">Package amount or title<input name="name" required maxLength={120} className="admin-input" placeholder="e.g. 172 or 7 days" /></label>
 
-                          <label className="admin-field-label">Package type<select name="package_type" required defaultValue="diamonds" className="admin-input">{Object.entries(PACKAGE_TYPES).map(([value, type]) => <option key={value} value={value}>{type.label}</option>)}</select></label>
+                          <label className="admin-field-label">Package type<select name="package_type" required defaultValue="game_default" className="admin-input"><option value="game_default">Game default ({PACKAGE_TYPES[getDefaultPackageType(game.name)].label})</option>{Object.entries(PACKAGE_TYPES).map(([value, type]) => <option key={value} value={value}>{type.label}</option>)}</select></label>
 
                           <label className="admin-field-label">Price USD<input name="price_usd" required type="number" min="0.01" max="999999" step="0.01" className="admin-input" /></label>
 
@@ -1229,7 +1236,7 @@ export default function AdminPage() {
 
                   <div key={pkg.id} className="grid gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 xl:grid-cols-[1.2fr_repeat(5,minmax(100px,1fr))_auto]">
 
-                    <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-300/[0.08] text-cyan-200"><Gamepad2 size={18} /></span><div><p className="text-sm font-bold text-white">{pkg.name}</p><p className="text-xs text-slate-500">{pkg.game.name}</p></div></div>
+                    <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-300/[0.08] text-cyan-200"><Gamepad2 size={18} /></span><div><p className="text-sm font-bold text-white">{packageNameForGame(pkg.name, pkg.game.name)}</p><p className="text-xs text-slate-500">{pkg.game.name}</p></div></div>
 
                     <label className="admin-field-label">Price USD<input aria-label={`${pkg.name} USD price`} type="number" min="0" step="0.01" value={pkg.price_usd} onChange={(event) => setPackages((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, price_usd: event.target.value } : item))} className="admin-input admin-input-compact" /></label>
 

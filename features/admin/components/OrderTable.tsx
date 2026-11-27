@@ -1,6 +1,7 @@
 import type { AdminOrder } from '../types';
 import type { PackageRecord } from '../types';
 import { formatCurrency, getStatusClass } from '../formatters';
+import { packageNameForGame } from '@/lib/gamePackages';
 import { AlertTriangle, Pencil, Trash2, X } from 'lucide-react';
 import { Fragment, useState, type FormEvent } from 'react';
 
@@ -84,7 +85,11 @@ export default function OrderTable({ orders, onRetry, onDelete, onEdit, packages
                     <span className="mt-1 block text-[10px] text-slate-600">{order.package?.game?.name ?? 'Unknown game'}</span>
                   </td>
                   <td className="font-medium text-slate-300">{order.player_id}</td>
-                  <td className="text-slate-300">{order.package?.name ?? 'Package unavailable'}</td>
+                  <td className="text-slate-300">
+                    {order.package
+                      ? packageNameForGame(order.package.name, order.package.game?.name ?? '')
+                      : 'Package unavailable'}
+                  </td>
                   <td className="font-bold text-slate-200">
                     {formatCurrency(order.currency === 'USD' ? order.amount_usd : order.amount_khr, order.currency)}
                   </td>

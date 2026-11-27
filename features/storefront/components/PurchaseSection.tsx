@@ -12,6 +12,7 @@ import {
   WalletCards,
 } from 'lucide-react';
 import { getGameImageUrl } from '@/lib/api';
+import { packageNameForGame } from '@/lib/gamePackages';
 import type { Game, Package } from '@/lib/api';
 
 interface PurchaseSectionProps {
@@ -73,8 +74,9 @@ export default function PurchaseSection({
           <div className="store-package-grid">
             {packages.map((pkg) => {
               const isSelected = selectedPackageId === pkg.id;
-              const isDiamondPackage = /diamond/i.test(pkg.name);
-              const isPassPackage = /weekly|week\s*pass|monthly|subscription|pass/i.test(pkg.name);
+              const displayName = packageNameForGame(pkg.name, selectedGame.name);
+              const isDiamondPackage = /diamond/i.test(displayName);
+              const isPassPackage = /weekly|week\s*pass|monthly|subscription|pass/i.test(displayName);
               const packageImage = getGameImageUrl(pkg.image_url);
 
               return (
@@ -87,7 +89,7 @@ export default function PurchaseSection({
                 >
                   <span className="store-package-icon">
                     {packageImage
-                      ? <Image src={packageImage} alt={`${pkg.name} artwork`} fill unoptimized sizes="46px" className="object-cover" />
+                      ? <Image src={packageImage} alt={`${displayName} artwork`} fill unoptimized sizes="46px" className="object-cover" />
                       : isPassPackage
                         ? <CalendarDays size={20} />
                         : isDiamondPackage
@@ -95,7 +97,7 @@ export default function PurchaseSection({
                           : <PackageCheck size={20} />}
                   </span>
                   {pkg.badge && <span className="store-package-badge">{pkg.badge}</span>}
-                  <strong>{pkg.name}</strong>
+                  <strong>{displayName}</strong>
                   <span className="store-package-price">{formatUsdPrice(pkg)}</span>
                   <span className="store-package-check">{isSelected && <Check size={13} />}</span>
                 </button>
