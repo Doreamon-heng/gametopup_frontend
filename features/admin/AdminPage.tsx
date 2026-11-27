@@ -471,6 +471,25 @@ export default function AdminPage() {
     }
   };
 
+  const setGameActive = async (game: GameRecord, isActive: boolean) => {
+    setBusy(true);
+    setError('');
+    setNotice('');
+
+    try {
+      await adminRequest(token, `/games/${game.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ is_active: isActive }),
+      });
+      setNotice(`${game.name} was ${isActive ? 'activated' : 'deactivated'}.`);
+      await loadDashboard();
+    } catch (requestError) {
+      setError(getErrorMessage(requestError));
+    } finally {
+      setBusy(false);
+    }
+  };
+
 
 
   const deleteGame = async (game: GameRecord) => {
@@ -1056,6 +1075,14 @@ export default function AdminPage() {
                             <Pencil size={13} /> {editingGameId === game.id ? 'Cancel edit' : 'Edit'}
 
                           </button>
+
+                          {!game.is_active && (
+                            <button type="button" disabled={busy} onClick={() => void setGameActive(game, true)} className="admin-small-button text-emerald-200">
+
+                              <BadgeCheck size={13} /> Activate
+
+                            </button>
+                          )}
 
                           <button type="button" disabled={busy} onClick={() => void deleteGame(game)} className="admin-small-button text-rose-200">
 
